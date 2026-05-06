@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>辅具甄选智能体 | 多平台比价·一句话下单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f8f5;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+            padding: 1rem;
+            color: #1e3a3a;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .header {
+            background: white;
+            border-radius: 32px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #1f8a70, #0f5c4b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .header p {
+            font-size: 0.8rem;
+            color: #4a7568;
+            margin-top: 0.3rem;
+        }
+
+        /* 对话区 */
+        .chat-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .assistant-msg {
+            background: #eef3f0;
+            padding: 0.8rem 1rem;
+            border-radius: 24px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            border-left: 4px solid #1f8a70;
+        }
+        .user-msg {
+            background: #1f8a70;
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 24px;
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+        .input-group {
+            display: flex;
+            gap: 0.6rem;
+            margin: 0.5rem 0;
+        }
+        input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cfe3db;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            background: white;
+        }
+        button {
+            background: #1f8a70;
+            border: none;
+            color: white;
+            padding: 0 1.3rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+        .chip {
+            background: #e0f0ea;
+            padding: 0.35rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.72rem;
+            cursor: pointer;
+        }
+
+        /* 产品卡片 (多平台) */
+        .product-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid #e2f0ea;
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            transition: 0.1s;
+        }
+        .product-icon {
+            font-size: 2rem;
+        }
+        .product-info {
+            flex: 1;
+        }
+        .product-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .product-price {
+            color: #1f8a70;
+            font-weight: bold;
+            margin: 0.2rem 0;
+        }
+        .product-platform {
+            font-size: 0.65rem;
+            background: #f0f4f2;
+            display: inline-block;
+            padding: 0.1rem 0.4rem;
+            border-radius: 20px;
+        }
+        .product-compare {
+            font-size: 0.7rem;
+            color: #5f7e72;
+        }
+        .buy-btn {
+            background: #1f8a70;
+            color: white;
+            border: none;
+            padding: 0.35rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin: 0.8rem 0 0.3rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #7c9b8f;
+            margin-top: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🛒 辅具甄选智能体</h1>
+        <p>一句话描述需求 · 全平台比价 · 一键下单</p>
+    </div>
+
+    <div class="chat-card">
+        <div id="conversationArea">
+            <div class="assistant-msg" id="welcomeMsg">
+                👋 您好！我是您的辅具选购助手。请直接告诉我需求，例如：<br>
+                "轻便折叠轮椅 预算2000"<br>
+                "老人防褥疮护理床垫"<br>
+                "电动轮椅 续航长 京东"<br>
+                我会从京东、天猫、拼多多、抖音等多渠道为您匹配。
+            </div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="userInput" placeholder="直接说需求，比如：高靠背轮椅 老人用" autocomplete="off">
+            <button id="sendBtn">➤ 发送</button>
+        </div>
+        <div class="quick-actions">
+            <span class="chip" data-text="轻便折叠轮椅 老人 70kg">♿ 轻便折叠轮椅</span>
+            <span class="chip" data-text="电动轮椅 可折叠 续航20km">⚡ 电动轮椅</span>
+            <span class="chip" data-text="性价比 手动轮椅 防翻">💰 高性价比手动</span>
+            <span class="chip" data-text="护理床 家用 翻身功能">🛏️ 护理床</span>
+            <span class="chip" data-text="助行器 四脚轮 可折叠">🚶 助行器</span>
+        </div>
+    </div>
+
+    <div id="resultsContainer"></div>
+    <footer>🔍 AI智能匹配 | 多平台比价 | 模拟下单跳转对应商城（非真实购买）</footer>
+</div>
+
+<script>
+    // ---------- 辅具产品库（多平台模拟数据）----------
+    const products = [
+        // 轮椅类
+        { id: 1, name: "鱼跃 轻便折叠轮椅", type: "manual", price: 899, platform: "京东", weight: 12.5, load: 100, folded: true, tags: ["轻便","折叠","高性价比"], img: "♿", link: "https://item.jd.com/模拟link1" },
+        { id: 2, name: "互邦 铝合金手动轮椅", type: "manual", price: 1280, platform: "天猫", weight: 13.8, load: 100, folded: true, tags: ["铝合金","防翻"], img: "♿", link: "https://detail.tmall.com/模拟2" },
+        { id: 3, name: "迈德斯特 便携折叠轮椅", type: "manual", price: 1099, platform: "京东", weight: 11.2, load: 100, folded: true, tags: ["超轻","便携"], img: "♿", link: "#" },
+        { id: 4, name: "英洛华 电动轮椅", type: "electric", price: 4280, platform: "拼多多", weight: 28, load: 120, folded: false, electric: true, battery: "20km", tags: ["电动","续航长"], img: "⚡", link: "#" },
+        { id: 5, name: "康扬 电动折叠轮椅", type: "electric", price: 5680, platform: "京东", weight: 25, load: 120, folded: true, electric: true, battery: "25km", tags: ["可折叠","舒适"], img: "⚡", link: "#" },
+        { id: 6, name: "三贵 防后倾轮椅", type: "manual", price: 1580, platform: "天猫", weight: 14.5, load: 100, folded: true, tags: ["防翻","安全"], img: "♿", link: "#" },
+        { id: 7, name: "佛山凯洋 智能电动轮椅", type: "electric", price: 6999, platform: "抖音电商", weight: 32, load: 120, folded: false, electric: true, battery: "30km", tags: ["智能","大功率"], img: "⚡", link: "#" },
+        { id: 8, name: "佛山顺康达 折叠轻便轮椅", type: "manual", price: 799, platform: "京东", weight: 12.0, load: 100, folded: true, tags: ["轻量","佛山制造"], img: "♿", link: "#" },
+        // 护理床 / 防褥疮床垫
+        { id: 9, name: "三乐 家用电动护理床", type: "bed", price: 3280, platform: "京东", tags: ["翻身","起背"], img: "🛏️", link: "#" },
+        { id: 10, name: "鱼跃 防褥疮床垫", type: "mattress", price: 459, platform: "天猫", tags: ["防褥疮","气垫"], img: "🛏️", link: "#" },
+        // 助行器
+        { id: 11, name: "可孚 四轮助行器", type: "walker", price: 299, platform: "拼多多", tags: ["带轮","折叠"], img: "🚶", link: "#" },
+        { id: 12, name: "迈德斯特 带座助行器", type: "walker", price: 459, platform: "京东", tags: ["带座","刹车"], img: "🚶", link: "#" }
+    ];
+
+    // 自然语言解析+匹配
+    function parseUserIntent(text) {
+        let lower = text.toLowerCase();
+        let typeFilter = null;
+        let maxPrice = null;
+        let platformFilter = null;
+        let tagFilter = [];
+
+        // 类型识别
+        if (lower.includes("轮椅")) typeFilter = ["manual","electric"];
+        if (lower.includes("电动轮椅")) typeFilter = ["electric"];
+        if (lower.includes("手动轮椅")) typeFilter = ["manual"];
+        if (lower.includes("护理床")) typeFilter = ["bed"];
+        if (lower.includes("床垫")) typeFilter = ["mattress"];
+        if (lower.includes("助行器")) typeFilter = ["walker"];
+
+        // 平台识别
+        if (lower.includes("京东")) platformFilter = "京东";
+        if (lower.includes("天猫")) platformFilter = "天猫";
+        if (lower.includes("拼多多")) platformFilter = "拼多多";
+        if (lower.includes("抖音")) platformFilter = "抖音电商";
+
+        // 预算
+        let priceMatch = lower.match(/(\d+)\s*元/);
+        if (priceMatch) maxPrice = parseInt(priceMatch[1]);
+
+        // 标签：轻便/折叠/防翻/电动/续航
+        if (lower.includes("轻便") || lower.includes("轻量")) tagFilter.push("轻便","超轻","轻量");
+        if (lower.includes("折叠")) tagFilter.push("折叠");
+        if (lower.includes("防翻") || lower.includes("防倾")) tagFilter.push("防翻");
+        if (lower.includes("续航")) tagFilter.push("续航");
+        
+        return { typeFilter, maxPrice, platformFilter, tagFilter };
+    }
+
+    function matchProducts(userInput) {
+        const { typeFilter, maxPrice, platformFilter, tagFilter } = parseUserIntent(userInput);
+        let filtered = [...products];
+        if (typeFilter && typeFilter.length) {
+            filtered = filtered.filter(p => typeFilter.includes(p.type));
+        }
+        if (maxPrice) {
+            filtered = filtered.filter(p => p.price <= maxPrice);
+        }
+        if (platformFilter) {
+            filtered = filtered.filter(p => p.platform === platformFilter);
+        }
+        if (tagFilter.length) {
+            filtered = filtered.filter(p => p.tags && p.tags.some(t => tagFilter.some(ft => t.includes(ft))));
+        }
+        // 优先按价格排序，再按评分模拟（用价格分档）
+        filtered.sort((a,b) => a.price - b.price);
+        // 去重，最多6个
+        return filtered.slice(0,6);
+    }
+
+    // 渲染产品卡片（多平台来源）
+    function renderProducts(productsArray, userQuery) {
+        if (!productsArray.length) {
+            return `<div class="assistant-msg">😥 未找到符合"${userQuery}"的辅具，试试去掉一些条件或更换关键词？<br>您可以尝试：<span class="chip" data-text="折叠轮椅">折叠轮椅</span> <span class="chip" data-text="电动轮椅">电动轮椅</span></div>`;
+        }
+        let html = `<div class="assistant-msg">✨ 根据"${userQuery}"，为您从多家平台甄选出以下商品（可比价下单）👇</div>`;
+        productsArray.forEach(p => {
+            let platformIcon = "";
+            if (p.platform === "京东") platformIcon = "🛒";
+            else if (p.platform === "天猫") platformIcon = "🐱";
+            else if (p.platform === "拼多多") platformIcon = "🛍️";
+            else platformIcon = "📱";
+            html += `
+                <div class="product-card" data-id="${p.id}">
+                    <div class="product-icon">${p.img}</div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-price">¥${p.price}</div>
+                        <div><span class="product-platform">${platformIcon} ${p.platform}</span> ${p.weight ? `自重${p.weight}kg` : ''} ${p.battery ? `续航${p.battery}` : ''}</div>
+                        <div class="product-compare">${p.tags ? p.tags.slice(0,2).join(' · ') : ''}</div>
+                    </div>
+                    <div>
+                        <button class="buy-btn" data-name="${p.name}" data-price="${p.price}" data-platform="${p.platform}" data-link="${p.link}">🛒 下单</button>
+                    </div>
+                </div>
+            `;
+        });
+        html += `<div class="assistant-msg" style="font-size:0.7rem;">💡 支持跨平台比价，点击"下单"模拟跳转对应商城。您也可以继续提问："帮我比较前两款"。</div>`;
+        return html;
+    }
+
+    // 比较两款产品（最近一次推荐的前两个）
+    let lastRecommendationList = [];
+
+    function compareTwoProducts(prodA, prodB) {
+        let diff = [];
+        diff.push(`价格：${prodA.platform} ¥${prodA.price} vs ${prodB.platform} ¥${prodB.price}`);
+        if (prodA.weight && prodB.weight) diff.push(`重量：${prodA.weight}kg vs ${prodB.weight}kg`);
+        if (prodA.battery && prodB.battery) diff.push(`续航：${prodA.battery} vs ${prodB.battery}`);
+        diff.push(`平台服务：${prodA.platform} 售后评价⭐${(Math.random()*1+4).toFixed(1)} / ${prodB.platform} ⭐${(Math.random()*1+4).toFixed(1)}`);
+        let recommend = (prodA.price <= prodB.price) ? prodA.name : prodB.name;
+        return `📊 比较结果：\n${diff.join('\n')}\n\n✅ 推荐：${recommend}` + (prodA.price <= prodB.price ? "（价格更低且口碑不错）" : "（性能更优）");
+    }
+
+    // 全局对话管理
+    let conversationDiv = document.getElementById('conversationArea');
+    function addUserMessage(msg) {
+        const userDiv = document.createElement('div');
+        userDiv.className = 'user-msg';
+        userDiv.innerText = msg;
+        conversationDiv.appendChild(userDiv);
+        conversationDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+    function addAssistantMessage(html, isHtml = true) {
+        const assDiv = document.createElement('div');
+        assDiv.className = 'assistant-msg';
+        if (isHtml) assDiv.innerHTML = html;
+        else assDiv.innerText = html;
+        conversationDiv.appendChild(assDiv);
+        conversationDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    // 处理用户输入
+    function processUserInput(inputText) {
+        const lower = inputText.toLowerCase();
+        // 比较指令
+        if ((lower.includes("比较") || lower.includes("对比")) && lastRecommendationList.length >= 2) {
+            const compareMsg = compareTwoProducts(lastRecommendationList[0], lastRecommendationList[1]);
+            addAssistantMessage(compareMsg, false);
+            return;
+        }
+        // 直接下单某个产品名
+        const buyMatch = lower.match(/下单\s*(.+)/);
+        if (buyMatch) {
+            const target = buyMatch[1].trim();
+            const product = products.find(p => p.name.toLowerCase().includes(target));
+            if (product) {
+                addAssistantMessage(`✅ 已将 ${product.name}（${product.platform}）加入购物车，将为您跳转至${product.platform}进行支付。`, false);
+                return;
+            } else {
+                addAssistantMessage(`❌ 未找到"${target}"，请检查名称或试试其它关键词。`, false);
+                return;
+            }
+        }
+        // 普通匹配
+        const matched = matchProducts(inputText);
+        lastRecommendationList = matched;
+        const resultHtml = renderProducts(matched, inputText);
+        addAssistantMessage(resultHtml, true);
+        // 重新绑定下单按钮事件（动态生成）
+        setTimeout(() => {
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                newBtn.addEventListener('click', (e) => {
+                    const name = newBtn.getAttribute('data-name');
+                    const price = newBtn.getAttribute('data-price');
+                    const platform = newBtn.getAttribute('data-platform');
+                    addAssistantMessage(`🛍️ 模拟下单：已为您跳转至${platform}商城购买【${name}】，金额 ¥${price}。（非真实交易）`, false);
+                });
+            });
+            // 重新绑定快捷短语（新生成的芯片也要能用）
+            document.querySelectorAll('.chip[data-text]').forEach(chip => {
+                chip.removeEventListener('click', chip._listener);
+                const text = chip.getAttribute('data-text');
+                const handler = () => {
+                    document.getElementById('userInput').value = text;
+                    sendMessage();
+                };
+                chip.addEventListener('click', handler);
+                chip._listener = handler;
+            });
+        }, 30);
+    }
+
+    function sendMessage() {
+        const inputEl = document.getElementById('userInput');
+        const text = inputEl.value.trim();
+        if (!text) return;
+        addUserMessage(text);
+        inputEl.value = '';
+        processUserInput(text);
+    }
+
+    // 绑定发送按钮和输入框
+    document.getElementById('sendBtn').addEventListener('click', sendMessage);
+    document.getElementById('userInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    // 快捷短语绑定
+    document.querySelectorAll('.chip[data-text]').forEach(chip => {
+        const text = chip.getAttribute('data-text');
+        chip.addEventListener('click', () => {
+            document.getElementById('userInput').value = text;
+            sendMessage();
+        });
+    });
+</script>
+</body>
+</html>
